@@ -16,6 +16,8 @@
 
 ## 构建和使用
 
+[下载完整源码压缩包](agent-quota-widget-2.0-source.zip)
+
 需要 macOS 15 或更新版本、Xcode Command Line Tools、Python 3，以及已登录的 Codex CLI 和 Antigravity CLI。
 如果尚未安装开发工具，运行 `xcode-select --install`。请通过官方渠道安装 CLI，并在本机完成账号登录。
 [Codex CLI](https://developers.openai.com/codex/cli) · [Antigravity CLI](https://antigravity.google/docs/cli/getting-started)
@@ -23,9 +25,9 @@
 在仓库目录运行：
 
 ```sh
-./scripts/build.sh
+bash scripts/build.sh
 # Apple 芯片和 Intel 双架构
-./scripts/build.sh --universal
+bash scripts/build.sh --universal
 ```
 
 把 `build/Agent 额度.app` 拖进「应用程序」，打开一次。
@@ -45,6 +47,6 @@
 - `Sources/Widget.swift`定义原生卡片及 WidgetKit 时间线。
 - `Sources/WidgetStore.swift`处理共享快照和额度窗口匹配。
 - `Sources/quota.py`调用两家 CLI，查询限额。
-- `./scripts/test.sh`验证窗口重排、缺项、旧快照兼容和快照时间戳。测试不登录账号或调用服务。
+- `bash scripts/test.sh`验证窗口重排、缺项、旧快照兼容和快照时间戳。测试不登录账号或调用服务。
 
 项目源码采用 [MIT 许可证](LICENSE)。品牌素材见 [第三方声明](THIRD_PARTY_NOTICES.md)。
